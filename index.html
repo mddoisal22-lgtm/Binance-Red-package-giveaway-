@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binance Red Packet Giveaway</title>
+    <style>
+        :root {
+            --background-start: #121212; --background-end: #1a0a24; --card-background: rgba(26, 26, 42, 0.45);
+            --glow-color: #a049ff; --primary-text: #f0f0f0; --secondary-text: #a0a0a0;
+            --accent-color: #be8eff; --success-color: #49ff8d;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', 'Roboto', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: radial-gradient(circle at top, var(--background-end), var(--background-start)); color: var(--primary-text); overflow: hidden; }
+        .container { width: 90%; max-width: 420px; padding: 20px; perspective: 1000px; }
+        .giveaway-card { background: var(--card-background); backdrop-filter: blur(15px); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1); padding: 40px 30px; text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), 0 0 25px rgba(var(--glow-color), 0.1); transform: translateZ(0); opacity: 0; animation: slideUpFadeIn 1s ease-out forwards; position: relative; }
+        @keyframes slideUpFadeIn { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+        h1 { font-size: 1.8rem; margin-bottom: 20px; font-weight: 600; background: linear-gradient(90deg, var(--primary-text), var(--accent-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        #refresh-btn { position: absolute; top: 20px; right: 20px; background: transparent; border: none; cursor: pointer; padding: 5px; opacity: 0.6; transition: all 0.3s ease; }
+        #refresh-btn svg { width: 24px; height: 24px; fill: var(--secondary-text); transition: fill 0.3s ease; }
+        #refresh-btn:hover { opacity: 1; transform: rotate(90deg); } #refresh-btn:hover svg { fill: var(--accent-color); }
+        .reveal-button { background: linear-gradient(45deg, var(--glow-color), #7a00ff); color: white; border: none; border-radius: 12px; padding: 15px 30px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 0 15px var(--glow-color), 0 0 25px var(--glow-color); transform: scale(1); animation: pulse 2s infinite; }
+        .reveal-button:hover { transform: scale(1.05); box-shadow: 0 0 25px var(--glow-color), 0 0 45px var(--glow-color); }
+        @keyframes pulse { 0% { box-shadow: 0 0 15px var(--glow-color); } 50% { box-shadow: 0 0 25px var(--glow-color); } 100% { box-shadow: 0 0 15px var(--glow-color); } }
+        .hidden-section { max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.8s ease-out, opacity 0.5s ease-in, margin-top 0.8s ease-out; margin-top: 0; }
+        .hidden-section.visible { max-height: 500px; opacity: 1; margin-top: 30px; }
+        .red-packet-code-wrapper { background: rgba(0, 0, 0, 0.3); border-radius: 12px; padding: 15px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255, 255, 255, 0.1); }
+        #packet-code { font-family: 'Courier New', Courier, monospace; font-size: 1.2rem; color: var(--success-color); overflow-wrap: anywhere; }
+        #copy-button { background: var(--accent-color); border: none; color: #121212; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: background 0.2s; margin-left: 15px; }
+        #notice-bar { display: none; position: fixed; top: 0; left: 0; width: 100%; background: linear-gradient(90deg, var(--glow-color), #5e00bb); color: white; padding: 12px 20px; z-index: 1000; text-align: center; font-weight: 500; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3); animation: slideDown 0.5s ease-out; }
+        #close-notice-btn { background: transparent; border: none; color: white; font-size: 24px; font-weight: bold; cursor: pointer; position: absolute; right: 15px; opacity: 0.8; }
+        @keyframes slideDown { from { top: -60px; opacity: 0; } to { top: 0; opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div id="notice-bar" style="display:none;"><span id="notice-text"></span><button id="close-notice-btn" title="Close">&times;</button></div>
+    <div class="container">
+        <div class="giveaway-card">
+            <button id="refresh-btn" title="Refresh"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
+            <h1>Binance Red Packet Giveaway</h1>
+            <p id="status-text" style="margin-bottom: 25px;">Click the button to reveal your code!</p>
+            <button class="reveal-button" id="revealBtn">See Red Packet</button>
+            <div id="packet-section" class="hidden-section">
+                <div class="red-packet-code-wrapper"><span id="packet-code"></span><button id="copy-button">Copy</button></div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+        import { getDatabase, ref, get, runTransaction } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-database.js";
+        const initialFirebaseConfig = { databaseURL: "https://telegram-red-package-giveaway-default-rtdb.firebaseio.com" };
+        const revealBtn = document.getElementById('revealBtn'), statusText = document.getElementById('status-text'), refreshBtn = document.getElementById('refresh-btn');
+        refreshBtn.addEventListener('click', () => location.reload());
+
+        if (!initialFirebaseConfig.databaseURL) {
+            statusText.textContent = "System not configured.";
+            revealBtn.disabled = true;
+        } else {
+            const app = initializeApp(initialFirebaseConfig);
+            const database = getDatabase(app);
+            const packetSection = document.getElementById('packet-section'), packetCodeEl = document.getElementById('packet-code'),
+                  copyBtn = document.getElementById('copy-button'), noticeBar = document.getElementById('notice-bar'),
+                  noticeTextEl = document.getElementById('notice-text'), closeNoticeBtn = document.getElementById('close-notice-btn');
+
+            if (sessionStorage.getItem('noticeClosed') !== 'true') {
+                get(ref(database, 'notice')).then(s => { const n = s.val(); if (n && n.enabled && n.text) { noticeTextEl.textContent = n.text; noticeBar.style.display = 'flex'; } });
+            }
+            closeNoticeBtn.addEventListener('click', () => { noticeBar.style.display = 'none'; sessionStorage.setItem('noticeClosed', 'true'); });
+
+            // --- NEW: ডাইরেক্ট লিঙ্কে রিডাইরেক্ট করার যুক্তি ---
+            revealBtn.addEventListener('click', async () => {
+                revealBtn.disabled = true;
+                revealBtn.style.opacity = '0.5';
+                statusText.textContent = 'Opening ad...';
+
+                try {
+                    const directLinkSnapshot = await get(ref(database, 'directLink'));
+                    const directLink = directLinkSnapshot.val();
+
+                    if (!directLink) {
+                        statusText.textContent = 'Ad link not configured.';
+                        return;
+                    }
+
+                    // নতুন ট্যাবে ডাইরেক্ট লিঙ্ক খোলা হচ্ছে
+                    window.open(directLink, '_blank');
+                    
+                    statusText.textContent = 'Please wait 3 seconds...';
+
+                    // ৩ সেকেন্ড পর রেড প্যাকেট কোড দেখানো হবে
+                    setTimeout(() => {
+                        statusText.textContent = 'Revealing your code!';
+                        showPacketCode();
+                    }, 3000);
+
+                } catch (error) {
+                    console.error("Firebase error:", error);
+                    statusText.textContent = "Could not load ad configuration.";
+                    revealBtn.disabled = false;
+                    revealBtn.style.opacity = '1';
+                }
+            });
+
+            async function showPacketCode() {
+                try {
+                    const packetsSnapshot = await get(ref(database, 'packets'));
+                    const packets = packetsSnapshot.val();
+                    if (!packets) { handleNoPackets(); return; }
+                    const packetArray = Object.values(packets);
+                    if (packetArray.length === 0) { handleNoPackets(); return; }
+
+                    await runTransaction(ref(database, 'currentIndex'), (currentValue) => {
+                        const index = currentValue || 0;
+                        packetCodeEl.textContent = (index >= packetArray.length) ? "All codes claimed!" : packetArray[index];
+                        packetSection.classList.add('visible');
+                        return (index + 1);
+                    });
+                } catch (error) {
+                    statusText.textContent = "Could not fetch Red Packet.";
+                }
+            }
+
+            function handleNoPackets() { packetCodeEl.textContent = "No codes available!"; packetCodeEl.style.color = "#ff4949"; copyBtn.style.display = 'none'; packetSection.classList.add('visible'); }
+            copyBtn.addEventListener('click', () => { navigator.clipboard.writeText(packetCodeEl.textContent).then(() => { copyBtn.textContent = 'Copied!'; setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000); }); });
+        }
+    </script>
+</body>
+</html>
